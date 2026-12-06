@@ -1,4 +1,3 @@
-
 import { storageService } from '../async-storage.service'
 import { makeId } from '../util.service'
 import { userService } from '../user'
@@ -42,16 +41,13 @@ async function save(story) {
     if (story._id) {
         const storyToSave = {
             _id: story._id,
-            speed: story.speed
+            txt: story.txt
         }
         savedStory = await storageService.put(STORAGE_KEY, storyToSave)
     } else {
         const storyToSave = {
-            vendor: story.vendor,
-            speed: story.speed,
-            // Later, owner is set by the backend
-            owner: userService.getLoggedinUser(),
-            msgs: []
+            txt: story.txt,
+
         }
         savedStory = await storageService.post(STORAGE_KEY, storyToSave)
     }

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 
-export function ToyFilter({ filterBy, setFilterBy }) {
+export function StoryFilter({ filterBy, setFilterBy }) {
     const [filterToEdit, setFilterToEdit] = useState(structuredClone(filterBy))
 
     useEffect(() => {
@@ -33,7 +33,7 @@ export function ToyFilter({ filterBy, setFilterBy }) {
         setFilterToEdit({ ...filterToEdit, sortField: '', sortDir: '' })
     }
 
-    return <section className="toy-filter">
+    return <section className="story-filter">
         <h3>Filter:</h3>
         <input
             type="text"

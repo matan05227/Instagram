@@ -46,8 +46,8 @@ export function storyReducer(state = initialState, action) {
 
 function unitTestReducer() {
     var state = initialState
-    const story1 = { _id: 'b101', vendor: 'Story ' + parseInt('' + Math.random() * 10), speed: 12, owner: null, msgs: [] }
-    const story2 = { _id: 'b102', vendor: 'Story ' + parseInt('' + Math.random() * 10), speed: 13, owner: null, msgs: [] }
+    const story1 = { _id: 'b101' }
+    const story2 = { _id: 'b102' }
 
     state = storyReducer(state, { type: SET_STORIES, stories: [story1] })
     console.log('After SET_STORIES:', state)
@@ -64,8 +64,5 @@ function unitTestReducer() {
     state = storyReducer(state, { type: SET_STORY, story: story1 })
     console.log('After SET_STORY:', state)
 
-    const msg = { id: 'm' + parseInt('' + Math.random() * 100), txt: 'Some msg', by: { _id: 'u123', fullname: 'test' } }
-    state = storyReducer(state, { type: ADD_STORY_MSG, storyId: story1._id, msg })
-    console.log('After ADD_STORY_MSG:', state)
 }
 

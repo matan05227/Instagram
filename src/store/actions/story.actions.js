@@ -1,6 +1,6 @@
-import { storyService } from '../../services/story'
 import { store } from '../store'
 import { ADD_STORY, REMOVE_STORY, SET_STORIES, SET_STORY, UPDATE_STORY, ADD_STORY_MSG } from '../reducers/story.reducer'
+import { storyService } from '../../services/Story/story.service.local'
 
 export async function loadStories(filterBy) {
     try {

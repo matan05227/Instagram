@@ -1,16 +1,12 @@
 import { Routes, Route } from 'react-router'
-
-import { HomePage } from './pages/HomePage'
 import { AboutUs, AboutTeam, AboutVision } from './pages/AboutUs'
-import { ToyIndex } from './pages/ToyIndex.jsx'
-import { ReviewIndex } from './pages/ReviewIndex.jsx'
-import { ChatApp } from './pages/Chat.jsx'
+import { StoryIndex } from './pages/StoryIndex.jsx'
 import { AdminIndex } from './pages/AdminIndex.jsx'
 
-import { ToyDetails } from './pages/ToyDetails'
+import { StoryDetails } from './pages/StoryDetails'
 import { UserDetails } from './pages/UserDetails'
 
-import { AppHeader } from './cmps/AppHeader'
+import { AppSidebar } from './cmps/AppSidebar'
 import { AppFooter } from './cmps/AppFooter'
 import { UserMsg } from './cmps/UserMsg.jsx'
 import { LoginSignup, Login, Signup } from './pages/LoginSignup.jsx'
@@ -19,21 +15,17 @@ import { LoginSignup, Login, Signup } from './pages/LoginSignup.jsx'
 export function RootCmp() {
     return (
         <div className="main-container">
-            <AppHeader />
-            <UserMsg />
+            <AppSidebar />
 
             <main>
                 <Routes>
-                    <Route path="" element={<HomePage />} />
+                    <Route path="" element={<StoryIndex />} />
                     <Route path="about" element={<AboutUs />}>
                         <Route path="team" element={<AboutTeam />} />
                         <Route path="vision" element={<AboutVision />} />
                     </Route>
-                    <Route path="toy" element={<ToyIndex />} />
-                    <Route path="toy/:toyId" element={<ToyDetails />} />
+                    <Route path="story/:storyId" element={<StoryDetails />} />
                     <Route path="user/:id" element={<UserDetails />} />
-                    <Route path="review" element={<ReviewIndex />} />
-                    <Route path="chat" element={<ChatApp />} />
                     <Route path="admin" element={<AdminIndex />} />
                     <Route path="auth" element={<LoginSignup />}>
                         <Route path="login" element={<Login />} />
@@ -41,7 +33,8 @@ export function RootCmp() {
                     </Route>
                 </Routes>
             </main>
-            <AppFooter />
+            <UserMsg />
+            {/* <AppFooter /> */}
         </div>
     )
 }

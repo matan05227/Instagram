@@ -1,11 +1,11 @@
 import { legacy_createStore as createStore, combineReducers } from 'redux'
 
-import { toyReducer } from './reducers/story.reducer'
+import { storyReducer } from './reducers/story.reducer'
 import { userReducer } from './reducers/user.reducer'
 import { systemReducer } from './reducers/system.reducer'
 
 const rootReducer = combineReducers({
-    toyModule: toyReducer,
+    storyModule: storyReducer,
     userModule: userReducer,
     systemModule: systemReducer,
 })

@@ -1,11 +1,9 @@
 const { DEV, VITE_LOCAL } = import.meta.env
 
 import { getRandomIntInclusive, makeId } from '../util.service'
+import { storyService as remote } from './story.service.remote'
 
-import { carService as local } from './story.service.local'
-import { carService as remote } from './story.service.remote'
-
-function getEmptyCar() {
+function getEmptyStory() {
     return {
         _id: '',
         vendor: makeId(),
@@ -24,9 +22,9 @@ function getDefaultFilter() {
 }
 
 const service = (VITE_LOCAL === 'true') ? local : remote
-export const carService = { getEmptyCar, getDefaultFilter, ...service }
+export const storyService = { getEmptyStory, getDefaultFilter, ...service }
 
 // Easy access to this service from the dev tools console
 // when using script - dev / dev:local
 
-if (DEV) window.carService = carService
+if (DEV) window.storyService = storyService

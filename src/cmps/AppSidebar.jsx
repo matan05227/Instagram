@@ -3,10 +3,22 @@ import { useNavigate } from 'react-router'
 import { useSelector } from 'react-redux'
 import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
 import { logout } from '../store/actions/user.actions'
+import { addStory } from '../store/actions/story.actions'
 
-export function AppHeader() {
+export function AppSidebar() {
 	const user = useSelector(storeState => storeState.userModule.user)
 	const navigate = useNavigate()
+
+	async function onAddStory() {
+		const story = storyService.getEmptyStory()
+		story.txt = prompt('txt')
+		try {
+			const savedStory = await addStory(story)
+			showSuccessMsg(`Story added (id: ${savedStory._id})`)
+		} catch (err) {
+			showErrorMsg('Cannot add story')
+		}
+	}
 
 	async function onLogout() {
 		try {
@@ -19,13 +31,13 @@ export function AppHeader() {
 	}
 
 	return (
-		<header className="app-header full">
+		<div className="app-sidebar full">
 			<nav>
 				<NavLink to="/" className="logo">
 					E2E Demo
 				</NavLink>
-				<NavLink to="about">About</NavLink>
-				<NavLink to="toy">Toies</NavLink>
+				<svg aria-label="דף הבית" class="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24"><title>דף הבית</title><path d="m21.762 8.786-7-6.68a3.994 3.994 0 0 0-5.524 0l-7 6.681A4.017 4.017 0 0 0 1 11.68V19c0 2.206 1.794 4 4 4h3.005a1 1 0 0 0 1-1v-7.003a2.997 2.997 0 0 1 5.994 0V22a1 1 0 0 0 1 1H19c2.206 0 4-1.794 4-4v-7.32a4.02 4.02 0 0 0-1.238-2.894Z"></path></svg>
+				<NavLink to="story">Stories</NavLink>
 				<NavLink to="chat">Chat</NavLink>
 
 				{user?.isAdmin && <NavLink to="/admin">Admin</NavLink>}
@@ -41,7 +53,9 @@ export function AppHeader() {
 						<button onClick={onLogout}>logout</button>
 					</div>
 				)}
+
+				<button onClick={onAddStory}>Create</button>
 			</nav>
-		</header>
+		</div>
 	)
 }

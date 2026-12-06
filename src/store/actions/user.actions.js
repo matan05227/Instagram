@@ -1,5 +1,4 @@
 import { userService } from '../../services/user'
-import { socketService } from '../../services/socket.service'
 import { store } from '../store'
 
 import { showErrorMsg } from '../../services/event-bus.service'
@@ -49,7 +48,6 @@ export async function signup(credentials) {
             type: SET_USER,
             user
         })
-        socketService.login(user._id)
         return user
     } catch (err) {
         console.log('Cannot signup', err)

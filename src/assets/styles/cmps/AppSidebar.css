@@ -1,16 +1,20 @@
-.app-header {
+.app-sidebar {
     display: flex;
     min-height: 3.5rem;
+    width: 60px;
+    height: 100vh;
+
 
     background-color: var(--clr4);
     padding: .8rem 1rem;
-    
+
     & nav {
         display: flex;
         width: 100%;
-        align-items: center;
+        align-items: flex-end;
+        flex-direction: column;
         gap: 1em;
-        
+
         font-size: .8em;
 
         .active {
