@@ -1,8 +1,10 @@
 import { storageService } from '../async-storage.service'
-import { makeId } from '../util.service'
+import { getRandomIntInclusive, loadFromStorage, makeId, makeLorem, saveToStorage } from '../util.service'
 import { userService } from '../user'
 
 const STORAGE_KEY = 'story'
+
+_createStories()
 
 export const storyService = {
     query,
@@ -23,7 +25,7 @@ async function query(filterBy = { txt: '', }) {
         stories = stories.filter(story => regex.test(story.vendor) || regex.test(story.description))
     }
 
-    stories = stories.map(({ _id, vendor, speed, owner }) => ({ _id, vendor, speed, owner }))
+    stories = stories.map(({ _id, txt, imgUrl }) => ({ _id, txt, imgUrl }))
     return stories
 }
 
@@ -67,4 +69,26 @@ async function addStoryMsg(storyId, txt) {
     await storageService.put(STORAGE_KEY, story)
 
     return msg
+}
+
+function _createStories() {
+    let stories = loadFromStorage(STORAGE_KEY)
+    if (!stories || !stories.length) {
+        stories = []
+        const imgUrls = ['https://www.parks.org.il/wp-content/themes/joomi/inc/imgp.php?src=https://static.parks.org.il/wp-content/uploads/2020/12/%D7%91%D7%A0%D7%99%D7%90%D7%A1-%D7%A8%D7%95%D7%97%D7%91-%D7%93%D7%95%D7%A8%D7%95%D7%9F-%D7%A0%D7%99%D7%A1%D7%99%D7%9D.jpg&width=397&height=265&co=8&q=60',
+            'https://golden-lotus.co.il/wp-content/uploads/2021/03/waterfalls-for-GL.jpg',
+            'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS70yQQSPyW62nput6J2PsiDVWlsd8F5qtYOThFOEbRqXfNSdvuACt1jji6&s=10',
+            'https://keshet-yonatan.co.il/wp-content/uploads/2022/01/WhatsApp-Image-2021-12-23-at-16.09.52-min.jpeg']
+        for (let i = 0; i < 6; i++) {
+            const imgUrl = imgUrls[getRandomIntInclusive(0, imgUrls.length - 1)]
+            stories.push(_createStory(makeLorem(20), imgUrl))
+        }
+        saveToStorage(STORAGE_KEY, stories)
+    }
+}
+
+function _createStory(txt, imgUrl) {
+    const story = { txt, imgUrl }
+    story._id = makeId()
+    return story
 }
