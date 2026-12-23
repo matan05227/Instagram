@@ -1,13 +1,21 @@
 .story-preview {
-    color: var(--gray2);
+    width: 100%;
+    overflow: hidden;
+    background: #fff;
+    color: #262626;
+}
 
-    >header {
-        font-size: 1.2em;
-        color: var(--gray1);
-    }
+.story-preview img {
+    width: 585px;
+    height: 468px;
+    object-fit: cover;
+    display: block;
+    margin-inline: auto;
+}
 
-    & p {
-        margin-block: 0 0.2rem;
-        font-size: .9em;
-    }
+.story-preview p {
+    width: 585px;
+    margin-inline: auto;
+    padding: 0.75rem;
+    text-align: left;
 }

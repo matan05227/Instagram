@@ -43,13 +43,14 @@ async function save(story) {
     if (story._id) {
         const storyToSave = {
             _id: story._id,
-            txt: story.txt
+            txt: story.txt,
+            imgUrl: story.imgUrl
         }
         savedStory = await storageService.put(STORAGE_KEY, storyToSave)
     } else {
         const storyToSave = {
             txt: story.txt,
-
+            imgUrl: story.imgUrl
         }
         savedStory = await storageService.post(STORAGE_KEY, storyToSave)
     }

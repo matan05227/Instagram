@@ -7,7 +7,6 @@ import { StoryDetails } from './pages/StoryDetails'
 import { UserDetails } from './pages/UserDetails'
 
 import { AppSidebar } from './cmps/AppSidebar'
-import { AppFooter } from './cmps/AppFooter'
 import { UserMsg } from './cmps/UserMsg.jsx'
 import { LoginSignup, Login, Signup } from './pages/LoginSignup.jsx'
 
