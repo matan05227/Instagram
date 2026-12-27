@@ -6,16 +6,18 @@
 }
 
 .story-preview img {
-    width: 585px;
-    height: 468px;
+    width: 468px;
+    height: 585px;
     object-fit: cover;
     display: block;
     margin-inline: auto;
 }
 
 .story-preview p {
-    width: 585px;
+    width: 468px;
     margin-inline: auto;
     padding: 0.75rem;
     text-align: left;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
 }

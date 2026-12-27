@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom'
 import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
 import { addStory } from '../store/actions/story.actions'
 import { uploadService } from '../services/upload.service'
+import { userService } from '../services/user'
 
 export function AppSidebar() {
 	const [isCreateOpen, setIsCreateOpen] = useState(false)
@@ -38,7 +39,8 @@ export function AppSidebar() {
 
 		try {
 			setIsSharing(true)
-			await addStory({ txt, imgUrl })
+			const owner = userService.getLoggedinUser()
+			await addStory({ txt, imgUrl, owner })
 			showSuccessMsg('Story added')
 			closeCreateModal()
 		} catch (err) {
@@ -59,15 +61,6 @@ export function AppSidebar() {
 					<svg aria-label="דף הבית" className="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24"><title>דף הבית</title><path d="m21.762 8.786-7-6.68a3.994 3.994 0 0 0-5.524 0l-7 6.681A4.017 4.017 0 0 0 1 11.68V19c0 2.206 1.794 4 4 4h3.005a1 1 0 0 0 1-1v-7.003a2.997 2.997 0 0 1 5.994 0V22a1 1 0 0 0 1 1H19c2.206 0 4-1.794 4-4v-7.32a4.02 4.02 0 0 0-1.238-2.894Z"></path></svg>
 					<span className="sidebar-label">Home</span>
 				</NavLink>
-				<NavLink to="story" className="sidebar-link">
-					<span className="sidebar-icon">S</span>
-					<span className="sidebar-label">Stories</span>
-				</NavLink>
-				<NavLink to="chat" className="sidebar-link">
-					<span className="sidebar-icon">C</span>
-					<span className="sidebar-label">Chat</span>
-				</NavLink>
-
 				<NavLink to="/user/demo-user" aria-label="פרופיל" className="sidebar-link">
 					<svg aria-hidden="true" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24">
 						<path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-5.33 0-8 2.67-8 5.33V21h16v-1.67C20 16.67 17.33 14 12 14Z"></path>

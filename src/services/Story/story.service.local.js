@@ -25,7 +25,7 @@ async function query(filterBy = { txt: '', }) {
         stories = stories.filter(story => regex.test(story.vendor) || regex.test(story.description))
     }
 
-    stories = stories.map(({ _id, txt, imgUrl }) => ({ _id, txt, imgUrl }))
+    stories = stories.map(({ _id, txt, imgUrl, owner }) => ({ _id, txt, imgUrl, owner }))
     return stories
 }
 
@@ -44,13 +44,15 @@ async function save(story) {
         const storyToSave = {
             _id: story._id,
             txt: story.txt,
-            imgUrl: story.imgUrl
+            imgUrl: story.imgUrl,
+            owner: story.owner
         }
         savedStory = await storageService.put(STORAGE_KEY, storyToSave)
     } else {
         const storyToSave = {
             txt: story.txt,
-            imgUrl: story.imgUrl
+            imgUrl: story.imgUrl,
+            owner: story.owner
         }
         savedStory = await storageService.post(STORAGE_KEY, storyToSave)
     }
