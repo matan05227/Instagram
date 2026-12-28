@@ -1,9 +1,11 @@
 import { useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { useSelector } from 'react-redux'
+import { NavLink, useNavigate } from 'react-router-dom'
 import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
 import { addStory } from '../store/actions/story.actions'
 import { uploadService } from '../services/upload.service'
 import { userService } from '../services/user'
+import { logout } from '../store/actions/user.actions'
 
 export function AppSidebar() {
 	const [isCreateOpen, setIsCreateOpen] = useState(false)
@@ -11,6 +13,8 @@ export function AppSidebar() {
 	const [txt, setTxt] = useState('')
 	const [isUploading, setIsUploading] = useState(false)
 	const [isSharing, setIsSharing] = useState(false)
+	const user = useSelector(storeState => storeState.userModule.user)
+	const navigate = useNavigate()
 
 	function closeCreateModal() {
 		setIsCreateOpen(false)
@@ -50,6 +54,23 @@ export function AppSidebar() {
 		}
 	}
 
+	async function onLogout() {
+		try {
+			await logout()
+			showSuccessMsg('Logged out')
+		} catch {
+			showErrorMsg('Cannot logout')
+		}
+	}
+
+	function onCreate() {
+		if (!user) {
+			navigate('/auth/login')
+			return
+		}
+		setIsCreateOpen(true)
+	}
+
 	return (
 		<div className="app-sidebar full">
 			<nav>
@@ -61,17 +82,28 @@ export function AppSidebar() {
 					<svg aria-label="דף הבית" className="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24"><title>דף הבית</title><path d="m21.762 8.786-7-6.68a3.994 3.994 0 0 0-5.524 0l-7 6.681A4.017 4.017 0 0 0 1 11.68V19c0 2.206 1.794 4 4 4h3.005a1 1 0 0 0 1-1v-7.003a2.997 2.997 0 0 1 5.994 0V22a1 1 0 0 0 1 1H19c2.206 0 4-1.794 4-4v-7.32a4.02 4.02 0 0 0-1.238-2.894Z"></path></svg>
 					<span className="sidebar-label">Home</span>
 				</NavLink>
-				<NavLink to="/user/demo-user" aria-label="פרופיל" className="sidebar-link">
+				<NavLink
+					to={user ? `/user/${user._id}` : '/auth/login'}
+					aria-label="פרופיל"
+					className="sidebar-link"
+				>
 					<svg aria-hidden="true" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24">
 						<path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-5.33 0-8 2.67-8 5.33V21h16v-1.67C20 16.67 17.33 14 12 14Z"></path>
 					</svg>
-					<span className="sidebar-label">Profile</span>
+					<span className="sidebar-label">{user ? 'Profile' : 'Log in'}</span>
 				</NavLink>
 
-				<button type="button" onClick={() => setIsCreateOpen(true)} aria-label="Create story" className="sidebar-link">
+				<button type="button" onClick={onCreate} aria-label="Create story" className="sidebar-link">
 					<svg aria-label="פוסט חדש" className="x1lliihq x1n2onr6 x5n08af" fill="currentColor" height="24" role="img" viewBox="0 0 24 24" width="24"><title>פוסט חדש</title><path d="M21 11h-8V3a1 1 0 1 0-2 0v8H3a1 1 0 1 0 0 2h8v8a1 1 0 1 0 2 0v-8h8a1 1 0 1 0 0-2Z"></path></svg>
 					<span className="sidebar-label">Create</span>
 				</button>
+
+				{user && (
+					<button type="button" onClick={onLogout} className="sidebar-link">
+						<span className="sidebar-icon">×</span>
+						<span className="sidebar-label">Log out</span>
+					</button>
+				)}
 			</nav>
 
 			{isCreateOpen && (

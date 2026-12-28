@@ -1,18 +1,15 @@
 import { useState, useEffect } from 'react'
 import { useSelector } from 'react-redux'
 
-import { loadStories, addStory, updateStory, removeStory, addStoryMsg } from '../store/actions/story.actions'
+import { loadStories, updateStory, removeStory } from '../store/actions/story.actions'
 
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
-import { userService } from '../services/user'
-
 import { StoryList } from '../cmps/StoryList'
-import { StoryFilter } from '../cmps/StoryFilter'
 import { storyService } from '../services/Story'
 
 export function StoryIndex() {
 
-    const [filterBy, setFilterBy] = useState(storyService.getDefaultFilter())
+    const [filterBy] = useState(storyService.getDefaultFilter())
     const stories = useSelector(storeState => storeState.storyModule.stories)
 
     useEffect(() => {
@@ -43,10 +40,6 @@ export function StoryIndex() {
 
     return (
         <section className="story-index">
-            <header>
-                {userService.getLoggedinUser() && <button onClick={onAddStory}>Add a Story</button>}
-            </header>
-            {/* <StoryFilter filterBy={filterBy} setFilterBy={setFilterBy} /> */}
             <StoryList
                 stories={stories}
                 onRemoveStory={onRemoveStory}

@@ -8,6 +8,26 @@
 	background-color: var(--clr4);
 }
 
+.login-form,
+.signup-form {
+	>input {
+		width: 100%;
+		margin: 0.4em 0;
+	}
+
+	.auth-error {
+		margin: .5em 0;
+		color: #ed4956;
+		font-size: .8em;
+		text-align: center;
+	}
+
+	>button:disabled {
+		cursor: wait;
+		opacity: .7;
+	}
+}
+
 .signup-form {
 	>input {
 		width: 100%;

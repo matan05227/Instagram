@@ -1,7 +1,7 @@
 import { Outlet, useNavigate } from 'react-router'
 import { NavLink } from 'react-router-dom'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 
 import { userService } from '../services/user'
 import { login, signup } from '../store/actions/user.actions'
@@ -20,26 +20,28 @@ export function LoginSignup() {
 }
 
 export function Login() {
-    const [users, setUsers] = useState([])
     const [credentials, setCredentials] = useState({ username: '', password: '', fullname: '' })
+    const [errorMsg, setErrorMsg] = useState('')
+    const [isSubmitting, setIsSubmitting] = useState(false)
 
     const navigate = useNavigate()
-
-    useEffect(() => {
-        loadUsers()
-    }, [])
-
-    async function loadUsers() {
-        const users = await userService.getUsers()
-        setUsers(users)
-    }
 
     async function onLogin(ev = null) {
         if (ev) ev.preventDefault()
 
-        if (!credentials.username) return
-        await login(credentials)
-        navigate('/')
+        const username = credentials.username.trim()
+        if (!username || !credentials.password) return
+
+        try {
+            setErrorMsg('')
+            setIsSubmitting(true)
+            await login({ ...credentials, username })
+            navigate('/')
+        } catch {
+            setErrorMsg('שם משתמש או סיסמה שגויים')
+        } finally {
+            setIsSubmitting(false)
+        }
     }
 
     function handleChange(ev) {
@@ -50,20 +52,36 @@ export function Login() {
     
     return (
         <form className="login-form" onSubmit={onLogin}>
-            <select
+            <input
+                type="text"
                 name="username"
                 value={credentials.username}
-                onChange={handleChange}>
-                    <option value="">Select User</option>
-                    {users.map(user => <option key={user._id} value={user.username}>{user.fullname}</option>)}
-            </select>
-            <button>Login</button>
+                placeholder="שם משתמש"
+                onChange={handleChange}
+                autoComplete="username"
+                required
+            />
+            <input
+                type="password"
+                name="password"
+                value={credentials.password}
+                placeholder="סיסמה"
+                onChange={handleChange}
+                autoComplete="current-password"
+                required
+            />
+            {errorMsg && <p className="auth-error" role="alert">{errorMsg}</p>}
+            <button disabled={isSubmitting}>
+                {isSubmitting ? 'מתחבר...' : 'התחברות'}
+            </button>
         </form>
     )
 }
 
 export function Signup() {
     const [credentials, setCredentials] = useState(userService.getEmptyUser())
+    const [errorMsg, setErrorMsg] = useState('')
+    const [isSubmitting, setIsSubmitting] = useState(false)
     const navigate = useNavigate()
 
     function clearState() {
@@ -71,8 +89,6 @@ export function Signup() {
     }
 
     function handleChange(ev) {
-        const type = ev.target.type
-
         const field = ev.target.name
         const value = ev.target.value
         setCredentials({ ...credentials, [field]: value })
@@ -81,10 +97,20 @@ export function Signup() {
     async function onSignup(ev = null) {
         if (ev) ev.preventDefault()
 
-        if (!credentials.username || !credentials.password || !credentials.fullname) return
-        await signup(credentials)
-        clearState()
-        navigate('/')
+        const username = credentials.username.trim()
+        if (!username || !credentials.password || !credentials.fullname) return
+
+        try {
+            setErrorMsg('')
+            setIsSubmitting(true)
+            await signup({ ...credentials, username })
+            clearState()
+            navigate('/')
+        } catch {
+            setErrorMsg('לא ניתן להירשם. ייתכן שהשם משתמש כבר קיים.')
+        } finally {
+            setIsSubmitting(false)
+        }
     }
 
     function onUploaded(imgUrl) {
@@ -118,7 +144,10 @@ export function Signup() {
                 required
             />
             <ImgUploader onUploaded={onUploaded} />
-            <button>Signup</button>
+            {errorMsg && <p className="auth-error" role="alert">{errorMsg}</p>}
+            <button disabled={isSubmitting}>
+                {isSubmitting ? 'נרשם...' : 'Signup'}
+            </button>
         </form>
     )
 }

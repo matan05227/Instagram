@@ -4,7 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "concurrently --names frontend,backend --kill-others-on-fail \"vite\" \"npm --prefix backend run dev\"",
+    "dev:frontend": "vite",
+    "backend:dev": "npm --prefix backend run dev",
+    "build:backend": "vite build --outDir backend/public --emptyOutDir",
     "dev:remote": "vite",
     "dev:remote:mac": "vite",
     "dev:local": "set VITE_LOCAL=true&&vite",
@@ -33,6 +36,7 @@
     "eslint": "^8.45.0",
     "eslint-plugin-react": "^7.32.2",
     "eslint-plugin-react-hooks": "^4.6.0",
-    "eslint-plugin-react-refresh": "^0.4.3"
+    "eslint-plugin-react-refresh": "^0.4.3",
+    "concurrently": "^9.2.1"
   }
 }

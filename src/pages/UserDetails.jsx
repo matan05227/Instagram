@@ -1,3 +1,9 @@
+import { useEffect } from 'react'
+import { useSelector } from 'react-redux'
+import { useParams } from 'react-router-dom'
+
+import { loadUser } from '../store/actions/user.actions'
+
 const demoUser = {
   _id: 'demo-user',
   fullname: 'Demo User',
@@ -19,16 +25,25 @@ const demoPosts = [
 ]
 
 export function UserDetails() {
+  const { id } = useParams()
+  const watchedUser = useSelector(storeState => storeState.userModule.watchedUser)
+
+  useEffect(() => {
+    if (id !== demoUser._id) loadUser(id)
+  }, [id])
+
+  const profileUser = watchedUser?._id === id ? watchedUser : demoUser
+
   return (
     <section className="user-details">
       <header className="profile-header">
         <div className="profile-avatar-wrap">
-          <img className="profile-avatar" src={demoUser.imgUrl} alt={demoUser.fullname} />
+          <img className="profile-avatar" src={profileUser.imgUrl} alt={profileUser.fullname} />
         </div>
 
         <div className="profile-info">
           <div className="profile-title-row">
-            <h1>{demoUser.username}</h1>
+            <h1>{profileUser.username}</h1>
             <button type="button">Edit profile</button>
           </div>
 
@@ -39,7 +54,7 @@ export function UserDetails() {
           </div>
 
           <div className="profile-bio">
-            <strong>{demoUser.fullname}</strong>
+            <strong>{profileUser.fullname}</strong>
             <p>Designing, building and sharing ideas.</p>
             <a href="#profile">example.com</a>
           </div>
